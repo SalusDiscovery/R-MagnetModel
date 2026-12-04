@@ -1,0 +1,13 @@
+name: magnet_modeler
+title: Magnet Modeler
+username: jaywarrick
+account: jaywarrick
+server: connect.posit.cloud
+hostUrl: https://api.connect.posit.cloud/v1
+appId: 01a23fce-5086-ae34-9dcc-fb197c1a6f2b
+appGuid:
+bundleId:
+url: https://connect.posit.cloud/jaywarrick/content/01a23fce-5086-ae34-9dcc-fb197c1a6f2b
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

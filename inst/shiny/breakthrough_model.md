@@ -1,0 +1,63 @@
+# Capillary Breakthrough Modeling Approach
+
+This model estimates the number of paramagnetic beads and packed bead-packet volume required to push through a circular aqueous–oil interface (an open pore of diameter $D_{\text{pore}}$ in an infinitely thin, stiff membrane).
+
+---
+
+## 1. Young–Laplace Breakthrough Threshold
+
+As magnetic beads accumulate at the flat interface ($z = 0$), they exert an axial magnetic pull force distributed across the circular pore area $A_{\text{pore}} = \pi R_{\text{pore}}^2$, where $R_{\text{pore}} = D_{\text{pore}} / 2$.
+
+When the interface is flat, essentially zero capillary pressure opposes an initial deflection. As the interface bows toward the magnet, its curvature increases until it reaches a **hemisphere** ($R_{\text{curv}} = R_{\text{pore}}$), which is the point of maximum capillary restoring pressure:
+
+$$\Delta P_{\max} = \frac{2\gamma}{R_{\text{pore}}}$$
+
+Multiplying by the pore area gives the critical restoring force at the hemispherical point of no return:
+
+$$F_{\text{cap,max}} = \Delta P_{\max} \, A_{\text{pore}} = 2\pi R_{\text{pore}}\gamma = \pi D_{\text{pore}}\gamma$$
+
+Beyond the hemisphere, the radius of curvature grows again, the interface weakens, and the bead packet streams through and pinches off.
+
+---
+
+## 2. Oil–Water Interfacial Tension & Surfactant Model
+
+Two alkane oil phases are modeled:
+- **Hexadecane (25 °C):** pure water baseline $\gamma_0 = 53\text{ mN/m}$
+- **Molten Paraffin Wax (68 °C):** pure water baseline $\gamma_0 = 47\text{ mN/m}$
+
+Adding surfactant at bulk concentration $c$ (% w/v) lowers $\gamma$ according to a Szyszkowski-type logarithmic adsorption curve up to the critical micelle concentration (CMC), above which $\gamma$ plateaus at $\gamma_{\text{cmc}}$:
+
+$$\gamma(c) = \begin{cases}
+\gamma_0 - (\gamma_0 - \gamma_{\text{cmc}}) \dfrac{\ln(1 + K c)}{\ln(1 + K \cdot \text{CMC})}, & c < \text{CMC} \\
+\gamma_{\text{cmc}}, & c \ge \text{CMC}
+\end{cases}$$
+
+Representative water–alkane parameters used in the app:
+
+| Surfactant | Type | CMC (% w/v) | $\gamma_{\text{cmc}}$ Hexadecane (25 °C) | $\gamma_{\text{cmc}}$ Paraffin (68 °C) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Tween-20** | Nonionic | $0.007\%$ | $6.0\text{ mN/m}$ | $5.0\text{ mN/m}$ |
+| **Triton X-100** | Nonionic | $0.015\%$ | $3.0\text{ mN/m}$ | $2.5\text{ mN/m}$ |
+| **Sarkosyl** | Anionic | $0.43\%$ | $8.0\text{ mN/m}$ | $7.0\text{ mN/m}$ |
+
+---
+
+## 3. Single-Iteration Centroid Boost / Handicap
+
+1. **Baseline at the flat interface ($\Delta z = 0$):**
+   Given a base per-bead pull force $F_{\text{bead}}$ (read from the Pull Field Plot at the pore location), the unadjusted bead count and packet volume are:
+   $$N_0 = \frac{F_{\text{cap,max}}}{F_{\text{bead}}}, \qquad V_0 = N_0 \frac{\frac{1}{6}\pi d_{\text{bead}}^3}{\phi}$$
+   where $\phi = 0.60$ is the assumed random packing fraction. Expressing this relative to a reference sphere of diameter $D_{\text{pore}}$ ($V_{\text{sphere}} = \frac{1}{6}\pi D_{\text{pore}}^3$):
+   $$r_0 = \frac{V_0}{V_{\text{sphere}}}$$
+
+2. **Centroid shift at the hemispherical peak:**
+   Modeling the packed packet as an effective sphere of radius $R_{\text{pkt}} = R_{\text{pore}}\,r_0^{1/3}$ whose leading edge sits at the hemispherical peak ($+R_{\text{pore}}$), its average axial shift toward the magnet is:
+   $$\Delta z_{\text{avg}} = R_{\text{pore}}\left(1 - r_0^{1/3}\right)$$
+   - Small packets ($r_0 \ll 1$) sit near $+R_{\text{pore}}$ and receive nearly the full peak boost.
+   - A pore-diameter sphere ($r_0 = 1$) has its centroid at the original flat interface ($\Delta z_{\text{avg}} = 0$).
+   - Larger packets ($r_0 > 1$) have their centroid behind the interface ($\Delta z_{\text{avg}} < 0$), resulting in a slight handicap.
+
+3. **Updated estimate:**
+   Using the field-gradient scaling ($+12\%$ per $0.1\text{ mm}$ closer to the magnet):
+   $$F_{\text{eff}} = F_{\text{bead}} \times 1.12^{(\Delta z_{\text{avg}} / 0.1\text{ mm})}, \qquad N_1 = \frac{F_{\text{cap,max}}}{F_{\text{eff}}}, \qquad r_1 = \frac{V_1}{V_{\text{sphere}}}$$

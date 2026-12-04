@@ -1,0 +1,23 @@
+Package: magnetmodel
+Title: Axisymmetric Magnetic Field and Paramagnetic Particle Pull Modeling
+Version: 0.1.0
+Authors@R:
+    person("Jay", "Warrick", role = c("aut", "cre"))
+Description: Analytical modeling of the magnetic flux density, field-strength
+    gradient, and magnetophoretic pull force on paramagnetic nanoparticles
+    (e.g., Cytiva SeraSil-Mag 400 nm beads) in the vicinity of an axially
+    magnetized cylindrical permanent magnet (e.g., N52), leveraging cylindrical
+    axial symmetry. Includes ggplot2 visualization utilities for pull-direction
+    streamlines and pull-strength iso-contours.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    ggplot2,
+    rlang,
+    stats
+Suggests:
+    shiny,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1
