@@ -147,12 +147,18 @@ test_that("parse_length_mm converts fractions and units to millimeters", {
 test_that("interfacial_tension_water_oil and estimate_breakthrough_table compute expected values", {
   expect_equal(interfacial_tension_water_oil("hexadecane_25C", "none", 0), 53.0)
   expect_equal(interfacial_tension_water_oil("paraffin_68C", "none", 0), 47.0)
-  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "tween20", 0.1), 6.0)
-  expect_equal(interfacial_tension_water_oil("paraffin_68C", "triton_x100", 0.1), 2.5)
-  # Sarkosyl at 0.1% is below its 0.43% CMC so should be between 53 and 8 mN/m
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "tween20", 0.1), 12.0)
+  expect_equal(interfacial_tension_water_oil("paraffin_68C", "triton_x100", 0.1), 3.7)
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "bsa", 0.5), 14.0)
+  expect_lt(interfacial_tension_water_oil("hexadecane_25C", "bsa", 0.05), 53.0)
+  # Sarkosyl at 0.1% is below its 0.40% CMC so should be between 53 and 10 mN/m
   g_sark <- interfacial_tension_water_oil("hexadecane_25C", "sarkosyl", 0.1)
-  expect_gt(g_sark, 8.0)
+  expect_gt(g_sark, 10.0)
   expect_lt(g_sark, 53.0)
+  # At 5% of CMC, nonionic Tween-20 (higher k_cmc) drops a larger fraction toward gamma_cmc than ionic Sarkosyl
+  frac_drop_tw <- (53.0 - interfacial_tension_water_oil("hexadecane_25C", "tween20", 0.05 * 0.008)) / (53.0 - 12.0)
+  frac_drop_sk <- (53.0 - interfacial_tension_water_oil("hexadecane_25C", "sarkosyl", 0.05 * 0.40)) / (53.0 - 10.0)
+  expect_gt(frac_drop_tw, frac_drop_sk)
 
   tbl <- estimate_breakthrough_table(
     pore_diameter_mm = 0.5,

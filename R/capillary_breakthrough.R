@@ -11,15 +11,15 @@
 #' above the CMC it plateaus at \eqn{\gamma_{\mathrm{cmc}}}.
 #'
 #' @param oil Oil phase: `"hexadecane_25C"` or `"paraffin_68C"`.
-#' @param surfactant Surfactant: `"none"`, `"tween20"`, `"triton_x100"`, or
-#'   `"sarkosyl"`.
+#' @param surfactant Surfactant: `"none"`, `"tween20"`, `"triton_x100"`,
+#'   `"sarkosyl"`, or `"bsa"`.
 #' @param conc_pct Surfactant concentration in `% w/v` (default `0`).
 #'
 #' @return Numeric scalar interfacial tension in `mN/m`.
 #' @export
 interfacial_tension_water_oil <- function(
     oil = c("hexadecane_25C", "paraffin_68C"),
-    surfactant = c("none", "tween20", "triton_x100", "sarkosyl"),
+    surfactant = c("none", "tween20", "triton_x100", "sarkosyl", "bsa"),
     conc_pct = 0.0) {
   oil <- match.arg(oil)
   surfactant <- match.arg(surfactant)
@@ -32,21 +32,30 @@ interfacial_tension_water_oil <- function(
     return(gamma0)
   }
 
-  # Representative literature CMC (% w/v) and plateau interfacial tension (mN/m)
-  # for water / alkane interfaces
+  # Representative literature CMC (% w/v), plateau interfacial tension (mN/m),
+  # and dimensionless Szyszkowski affinity k_cmc = K_ads * CMC (derived from
+  # molecular footprint A_min and ionic prefactor m) for water / alkane interfaces
   params <- switch(
     surfactant,
     tween20 = list(
-      cmc_pct = 0.007,
-      gamma_cmc = if (oil == "hexadecane_25C") 6.0 else 5.0
+      cmc_pct = 0.008,
+      gamma_cmc = if (oil == "hexadecane_25C") 12.0 else 10.5,
+      k_cmc = 1000.0
     ),
     triton_x100 = list(
-      cmc_pct = 0.015,
-      gamma_cmc = if (oil == "hexadecane_25C") 3.0 else 2.5
+      cmc_pct = 0.017,
+      gamma_cmc = if (oil == "hexadecane_25C") 4.2 else 3.7,
+      k_cmc = 650.0
     ),
     sarkosyl = list(
-      cmc_pct = 0.43,
-      gamma_cmc = if (oil == "hexadecane_25C") 8.0 else 7.0
+      cmc_pct = 0.40,
+      gamma_cmc = if (oil == "hexadecane_25C") 10.0 else 8.8,
+      k_cmc = 30.0
+    ),
+    bsa = list(
+      cmc_pct = 0.25,
+      gamma_cmc = if (oil == "hexadecane_25C") 14.0 else 12.5,
+      k_cmc = 50.0
     )
   )
 
@@ -54,8 +63,8 @@ interfacial_tension_water_oil <- function(
     return(params$gamma_cmc)
   }
 
-  k <- 20.0 / params$cmc_pct
-  frac <- log1p(k * conc_pct) / log1p(k * params$cmc_pct)
+  k <- params$k_cmc / params$cmc_pct
+  frac <- log1p(k * conc_pct) / log1p(params$k_cmc)
   gamma0 - (gamma0 - params$gamma_cmc) * frac
 }
 
@@ -73,7 +82,7 @@ interfacial_tension_water_oil <- function(
 #' @param base_force_pN Numeric vector of base per-bead pull forces in pN at
 #'   the flat interface (default `c(0.20, 0.10, 0.05, 0.02)`).
 #' @param surfactant Surfactant type to compare against pure water:
-#'   `"tween20"`, `"triton_x100"`, `"sarkosyl"`, or `"none"`.
+#'   `"tween20"`, `"triton_x100"`, `"sarkosyl"`, `"bsa"`, or `"none"`.
 #' @param conc_pct Surfactant concentration in `% w/v` (default `0.1`).
 #' @param packing_fraction Assumed bead packing fraction (default `0.60`).
 #' @param boost_per_0_1mm Multiplicative pull-force factor per `0.1` mm advance
@@ -86,7 +95,7 @@ estimate_breakthrough_table <- function(
     pore_diameter_mm = 0.5,
     bead_diameter_nm = 400,
     base_force_pN = c(0.20, 0.10, 0.05, 0.02),
-    surfactant = c("tween20", "triton_x100", "sarkosyl", "none"),
+    surfactant = c("tween20", "triton_x100", "sarkosyl", "bsa", "none"),
     conc_pct = 0.1,
     packing_fraction = 0.60,
     boost_per_0_1mm = 1.12) {
@@ -116,6 +125,7 @@ estimate_breakthrough_table <- function(
     tween20 = sprintf("%g%% Tween-20", conc_pct),
     triton_x100 = sprintf("%g%% Triton X-100", conc_pct),
     sarkosyl = sprintf("%g%% Sarkosyl", conc_pct),
+    bsa = sprintf("%g%% BSA", conc_pct),
     none = "Pure Water"
   )
 

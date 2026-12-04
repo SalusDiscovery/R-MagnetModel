@@ -3,13 +3,11 @@ library(ggplot2)
 
 options(shiny.maxRequestSize = 500 * 1024^2)
 
-if (!("magnetmodel" %in% loadedNamespaces())) {
-  if (requireNamespace("magnetmodel", quietly = TRUE)) {
-    library(magnetmodel)
-  } else if (requireNamespace("pkgload", quietly = TRUE)) {
-    pkg_root <- if (file.exists("DESCRIPTION")) "." else file.path("..", "..")
-    pkgload::load_all(pkg_root)
-  }
+pkg_root <- if (file.exists("DESCRIPTION")) "." else if (file.exists(file.path("..", "..", "DESCRIPTION"))) file.path("..", "..") else NULL
+if (!is.null(pkg_root) && requireNamespace("pkgload", quietly = TRUE)) {
+  pkgload::load_all(pkg_root, quiet = TRUE)
+} else if (!("magnetmodel" %in% loadedNamespaces()) && requireNamespace("magnetmodel", quietly = TRUE)) {
+  library(magnetmodel)
 }
 
 model_md_path <- Filter(
@@ -173,6 +171,7 @@ ui <- fluidPage(
                     "Tween-20" = "tween20",
                     "Triton X-100" = "triton_x100",
                     "Sarkosyl" = "sarkosyl",
+                    "BSA (Proteinaceous)" = "bsa",
                     "None (Pure Water)" = "none"
                   ),
                   selected = "tween20"

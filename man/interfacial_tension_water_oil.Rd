@@ -6,15 +6,15 @@
 \usage{
 interfacial_tension_water_oil(
   oil = c("hexadecane_25C", "paraffin_68C"),
-  surfactant = c("none", "tween20", "triton_x100", "sarkosyl"),
+  surfactant = c("none", "tween20", "triton_x100", "sarkosyl", "bsa"),
   conc_pct = 0
 )
 }
 \arguments{
 \item{oil}{Oil phase: \code{"hexadecane_25C"} or \code{"paraffin_68C"}.}
 
-\item{surfactant}{Surfactant: \code{"none"}, \code{"tween20"}, \code{"triton_x100"}, or
-\code{"sarkosyl"}.}
+\item{surfactant}{Surfactant: \code{"none"}, \code{"tween20"}, \code{"triton_x100"},
+\code{"sarkosyl"}, or \code{"bsa"}.}
 
 \item{conc_pct}{Surfactant concentration in \verb{\% w/v} (default \code{0}).}
 }

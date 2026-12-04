@@ -13,6 +13,10 @@ run_magnet_app(...)
 Invisibly returns the result of \code{\link[shiny:runApp]{shiny::runApp()}}.
 }
 \description{
+devtools::load_all()
+run_magnet_app()
+}
+\details{
 Starts the Shiny application for interactively exploring the pull-strength
 iso-contours and pull-direction streamlines as a function of cylindrical N52
 magnet diameter and height.

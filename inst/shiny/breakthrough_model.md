@@ -26,20 +26,25 @@ Two alkane oil phases are modeled:
 - **Hexadecane (25 °C):** pure water baseline $\gamma_0 = 53\text{ mN/m}$
 - **Molten Paraffin Wax (68 °C):** pure water baseline $\gamma_0 = 47\text{ mN/m}$
 
-Adding surfactant at bulk concentration $c$ (% w/v) lowers $\gamma$ according to a Szyszkowski-type logarithmic adsorption curve up to the critical micelle concentration (CMC), above which $\gamma$ plateaus at $\gamma_{\text{cmc}}$:
+Adding surfactant at bulk concentration $c$ (% w/v) lowers $\gamma$ according to the **Szyszkowski–Langmuir** equation (combining the Gibbs adsorption isotherm $d\gamma = -mRT\Gamma\,d\ln c$ with a Langmuir monolayer $\Gamma = \Gamma_{\max}\frac{K_{\text{ads}}c}{1 + K_{\text{ads}}c}$) up to the critical micelle concentration (CMC), above which the interface is saturated and $\gamma$ plateaus at $\gamma_{\text{cmc}}$:
 
 $$\gamma(c) = \begin{cases}
-\gamma_0 - (\gamma_0 - \gamma_{\text{cmc}}) \dfrac{\ln(1 + K c)}{\ln(1 + K \cdot \text{CMC})}, & c < \text{CMC} \\
+\gamma_0 - (\gamma_0 - \gamma_{\text{cmc}}) \dfrac{\ln(1 + K_{\text{ads}} c)}{\ln(1 + K_{\text{ads}} \cdot \text{CMC})}, & c < \text{CMC} \\
 \gamma_{\text{cmc}}, & c \ge \text{CMC}
 \end{cases}$$
 
+- **Ultra-dilute ($K_{\text{ads}} c \ll 1$):** $\ln(1 + K_{\text{ads}} c) \approx K_{\text{ads}} c$, so $\gamma$ decreases linearly with $c$.
+- **Intermediate to near-CMC ($K_{\text{ads}} c \gg 1$):** $\gamma$ decreases logarithmically (linearly in $\ln c$) with slope $-mRT\Gamma_{\max}$ until reaching $\gamma_{\text{cmc}}$ at the CMC.
+- **Surfactant-specific affinity:** The dimensionless product $K_{\text{ads}} \cdot \text{CMC}$ satisfies $\ln(1 + K_{\text{ads}} \cdot \text{CMC}) = \frac{\gamma_0 - \gamma_{\text{cmc}}}{mRT\Gamma_{\max}}$, where $\Gamma_{\max} = 1/(N_A A_{\min})$ depends on the headgroup footprint $A_{\min}$ and $m$ is the ionic factor ($m = 1$ for nonionics, $m \approx 1.5\text{--}2$ for ionics in low salt). Consequently, nonionic Tween-20 and Triton X-100 enter the logarithmic regime at a much smaller fraction of their CMC than anionic Sarkosyl.
+
 Representative water–alkane parameters used in the app:
 
-| Surfactant | Type | CMC (% w/v) | $\gamma_{\text{cmc}}$ Hexadecane (25 °C) | $\gamma_{\text{cmc}}$ Paraffin (68 °C) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tween-20** | Nonionic | $0.007\%$ | $6.0\text{ mN/m}$ | $5.0\text{ mN/m}$ |
-| **Triton X-100** | Nonionic | $0.015\%$ | $3.0\text{ mN/m}$ | $2.5\text{ mN/m}$ |
-| **Sarkosyl** | Anionic | $0.43\%$ | $8.0\text{ mN/m}$ | $7.0\text{ mN/m}$ |
+| Surfactant | Type | CMC (% w/v) | $K_{\text{ads}} \cdot \text{CMC}$ | $\gamma_{\text{cmc}}$ Hexadecane (25 °C) | $\gamma_{\text{cmc}}$ Paraffin (68 °C) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Tween-20** | Nonionic | $0.008\%$ | $1000$ | $12.0\text{ mN/m}$ | $10.5\text{ mN/m}$ |
+| **Triton X-100** | Nonionic | $0.017\%$ | $650$ | $4.2\text{ mN/m}$ | $3.7\text{ mN/m}$ |
+| **Sarkosyl** | Anionic | $0.40\%$ | $30$ | $10.0\text{ mN/m}$ | $8.8\text{ mN/m}$ |
+| **BSA** | Proteinaceous | $0.25\%$ (sat.) | $50$ | $14.0\text{ mN/m}$ | $12.5\text{ mN/m}$ |
 
 ---
 
