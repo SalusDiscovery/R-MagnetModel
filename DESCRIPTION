@@ -1,6 +1,6 @@
 Package: magnetmodel
 Title: Axisymmetric Magnetic Field and Paramagnetic Particle Pull Modeling
-Version: 0.1.4
+Version: 0.1.5
 Authors@R:
     person("Jay", "Warrick", email = "57226743+SalusDiscovery@users.noreply.github.com", role = c("aut", "cre"))
 Description: Analytical modeling of the magnetic flux density, field-strength
