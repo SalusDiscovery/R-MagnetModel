@@ -149,8 +149,15 @@ test_that("interfacial_tension_water_oil and estimate_breakthrough_table compute
   expect_equal(interfacial_tension_water_oil("paraffin_68C", "none", 0), 47.0)
   expect_equal(interfacial_tension_water_oil("hexadecane_25C", "tween20", 0.1), 12.0)
   expect_equal(interfacial_tension_water_oil("paraffin_68C", "triton_x100", 0.1), 3.7)
-  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "bsa", 0.5), 14.0)
-  expect_lt(interfacial_tension_water_oil("hexadecane_25C", "bsa", 0.05), 53.0)
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "tergitol", 0.1), 4.0)
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "none", 0, bsa_pct = 0.5), 14.0)
+  expect_lt(interfacial_tension_water_oil("hexadecane_25C", "none", 0, bsa_pct = 0.05), 53.0)
+  # Sarkosyl + 0.5% BSA sequesters 0.25% Sarkosyl, so 0.20% Sarkosyl stays at BSA baseline (14.0)
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "sarkosyl", 0.20, bsa_pct = 0.5), 14.0)
+  # Above apparent CMC (0.40 + 0.25 = 0.65%), Sarkosyl reaches 10.0 mN/m
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "sarkosyl", 0.70, bsa_pct = 0.5), 10.0)
+  # Nonionic Tergitol is not sequestered by BSA
+  expect_equal(interfacial_tension_water_oil("hexadecane_25C", "tergitol", 0.1, bsa_pct = 0.5), 4.0)
   # Sarkosyl at 0.1% is below its 0.40% CMC so should be between 53 and 10 mN/m
   g_sark <- interfacial_tension_water_oil("hexadecane_25C", "sarkosyl", 0.1)
   expect_gt(g_sark, 10.0)

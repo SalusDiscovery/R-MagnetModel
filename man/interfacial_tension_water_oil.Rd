@@ -6,17 +6,22 @@
 \usage{
 interfacial_tension_water_oil(
   oil = c("hexadecane_25C", "paraffin_68C"),
-  surfactant = c("none", "tween20", "triton_x100", "sarkosyl", "bsa"),
-  conc_pct = 0
+  surfactant = c("none", "tween20", "triton_x100", "tergitol", "sarkosyl"),
+  conc_pct = 0,
+  bsa_pct = 0
 )
 }
 \arguments{
 \item{oil}{Oil phase: \code{"hexadecane_25C"} or \code{"paraffin_68C"}.}
 
 \item{surfactant}{Surfactant: \code{"none"}, \code{"tween20"}, \code{"triton_x100"},
-\code{"sarkosyl"}, or \code{"bsa"}.}
+\code{"tergitol"}, or \code{"sarkosyl"}.}
 
 \item{conc_pct}{Surfactant concentration in \verb{\% w/v} (default \code{0}).}
+
+\item{bsa_pct}{Background BSA protein concentration in \verb{\% w/v} (default \code{0}).
+Lowers the aqueous baseline tension via BSA monolayer adsorption and
+cooperatively sequesters anionic Sarkosyl (\verb{alpha = 0.5 g/g}).}
 }
 \value{
 Numeric scalar interfacial tension in \code{mN/m}.

@@ -170,22 +170,33 @@ ui <- fluidPage(
                   choices = c(
                     "Tween-20" = "tween20",
                     "Triton X-100" = "triton_x100",
+                    "Tergitol (15-S-9)" = "tergitol",
                     "Sarkosyl" = "sarkosyl",
-                    "BSA (Proteinaceous)" = "bsa",
-                    "None (Pure Water)" = "none"
+                    "None" = "none"
                   ),
                   selected = "tween20"
                 )
               ),
               column(
-                3,
+                2,
                 numericInput(
                   inputId = "surf_conc_pct",
-                  label = "Surfactant Conc. (% w/v)",
+                  label = "Surfactant (% w/v)",
                   value = 0.1,
                   min = 0,
                   max = 10,
                   step = 0.01
+                )
+              ),
+              column(
+                2,
+                numericInput(
+                  inputId = "bsa_conc_pct",
+                  label = "Background BSA (% w/v)",
+                  value = 0,
+                  min = 0,
+                  max = 10,
+                  step = 0.05
                 )
               ),
               column(
@@ -200,10 +211,10 @@ ui <- fluidPage(
                 )
               ),
               column(
-                3,
+                2,
                 numericInput(
                   inputId = "pore_diameter_mm",
-                  label = "Pore Diameter (mm)",
+                  label = "Pore Diam. (mm)",
                   value = 0.5,
                   min = 0.05,
                   max = 10,
@@ -335,11 +346,13 @@ server <- function(input, output, session) {
     d_pore <- input$pore_diameter_mm
     fb <- input$base_force_pN
     conc <- input$surf_conc_pct
+    bsa <- input$bsa_conc_pct
     validate(
       need(is.finite(d_nm) && d_nm > 0, "Enter a valid positive Particle Diameter (nm)."),
       need(is.finite(d_pore) && d_pore > 0, "Enter a valid positive Pore Diameter (mm)."),
       need(is.finite(fb) && fb > 0, "Enter a valid positive Base Bead Force (pN)."),
-      need(is.finite(conc) && conc >= 0, "Enter a valid non-negative Surfactant Concentration (% w/v).")
+      need(is.finite(conc) && conc >= 0, "Enter a valid non-negative Surfactant Concentration (% w/v)."),
+      need(is.finite(bsa) && bsa >= 0, "Enter a valid non-negative Background BSA (% w/v).")
     )
 
     df <- estimate_breakthrough_table(
@@ -347,7 +360,8 @@ server <- function(input, output, session) {
       bead_diameter_nm = d_nm,
       base_force_pN = fb,
       surfactant = input$surf_type,
-      conc_pct = conc
+      conc_pct = conc,
+      bsa_pct = bsa
     )
 
     data.frame(

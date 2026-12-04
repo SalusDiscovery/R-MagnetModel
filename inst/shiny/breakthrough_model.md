@@ -43,8 +43,12 @@ Representative water–alkane parameters used in the app:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Tween-20** | Nonionic | $0.008\%$ | $1000$ | $12.0\text{ mN/m}$ | $10.5\text{ mN/m}$ |
 | **Triton X-100** | Nonionic | $0.017\%$ | $650$ | $4.2\text{ mN/m}$ | $3.7\text{ mN/m}$ |
+| **Tergitol (15-S-9)** | Nonionic | $0.0056\%$ | $700$ | $4.0\text{ mN/m}$ | $3.5\text{ mN/m}$ |
 | **Sarkosyl** | Anionic | $0.40\%$ | $30$ | $10.0\text{ mN/m}$ | $8.8\text{ mN/m}$ |
-| **BSA** | Proteinaceous | $0.25\%$ (sat.) | $50$ | $14.0\text{ mN/m}$ | $12.5\text{ mN/m}$ |
+
+### Background Protein (BSA) & Cooperative Binding
+- **BSA baseline:** When background BSA ($c_{\text{BSA}}$ in `% w/v`) is present, BSA adsorbs as a proteinaceous monolayer (saturation at $c_{\text{sat}} = 0.25\%\text{ w/v}$, $K_{\text{ads}}\cdot c_{\text{sat}} = 50$, $\gamma_{\text{sat}} = 14.0\text{ mN/m}$ for Hexadecane 25 °C and $12.5\text{ mN/m}$ for Paraffin 68 °C), setting the aqueous baseline $\gamma_{\text{BSA}}(c_{\text{BSA}})$.
+- **Cooperative binding with Sarkosyl:** Anionic Sarkosyl binds cooperatively to BSA with an effective capacity $\alpha \approx 0.5\text{ g}_{\text{Sarkosyl}}/\text{g}_{\text{BSA}}$, sequestering monomers so that $c_{\text{free}} = \max(0,\, c_{\text{Sarkosyl}} - \alpha c_{\text{BSA}})$ and shifting its apparent CMC upward to $\text{CMC}_{\text{app}} = \text{CMC}_0 + \alpha c_{\text{BSA}}$. Nonionic surfactants ($\alpha \approx 0$) out-compete BSA above their CMC, giving $\gamma_{\text{eff}} = \min\!\big(\gamma_{\text{BSA}}(c_{\text{BSA}}),\; \gamma_{\text{surf}}(c_{\text{free}})\big)$.
 
 ---
 

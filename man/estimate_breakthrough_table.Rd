@@ -8,8 +8,9 @@ estimate_breakthrough_table(
   pore_diameter_mm = 0.5,
   bead_diameter_nm = 400,
   base_force_pN = c(0.2, 0.1, 0.05, 0.02),
-  surfactant = c("tween20", "triton_x100", "sarkosyl", "bsa", "none"),
+  surfactant = c("tween20", "triton_x100", "tergitol", "sarkosyl", "none"),
   conc_pct = 0.1,
+  bsa_pct = 0,
   packing_fraction = 0.6,
   boost_per_0_1mm = 1.12
 )
@@ -22,10 +23,13 @@ estimate_breakthrough_table(
 \item{base_force_pN}{Numeric vector of base per-bead pull forces in pN at
 the flat interface (default \code{c(0.20, 0.10, 0.05, 0.02)}).}
 
-\item{surfactant}{Surfactant type to compare against pure water:
-\code{"tween20"}, \code{"triton_x100"}, \code{"sarkosyl"}, \code{"bsa"}, or \code{"none"}.}
+\item{surfactant}{Surfactant type to compare against the surfactant-free
+aqueous baseline: \code{"tween20"}, \code{"triton_x100"}, \code{"tergitol"}, \code{"sarkosyl"},
+or \code{"none"}.}
 
 \item{conc_pct}{Surfactant concentration in \verb{\% w/v} (default \code{0.1}).}
+
+\item{bsa_pct}{Background BSA protein concentration in \verb{\% w/v} (default \code{0}).}
 
 \item{packing_fraction}{Assumed bead packing fraction (default \code{0.60}).}
 
