@@ -10,6 +10,46 @@ permissions:
 
 jobs:
   auto-tag:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     uses: Salus-Discovery/.github/.github/workflows/universal_tag.yml@main
     with:
       initial_seed_version: 'v0.1.0'
+
+  sync-description:
+    needs: auto-tag
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync DESCRIPTION Version to Git Tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+
+          TAG=$(git tag --points-at HEAD | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          if [ -z "$TAG" ]; then
+            echo "No release tag vX.Y.Z on HEAD. Skipping DESCRIPTION sync."
+            exit 0
+          fi
+
+          PKG_VER="${TAG#v}"
+          CUR_VER=$(grep -E '^Version:' DESCRIPTION | sed -E 's/^Version:[[:space:]]*//' | tr -d '\r')
+          echo "Tag: $TAG | DESCRIPTION Version: $CUR_VER"
+
+          if [ "$CUR_VER" = "$PKG_VER" ]; then
+            echo "DESCRIPTION already matches $PKG_VER."
+            exit 0
+          fi
+
+          sed -i -E "s/^Version:[[:space:]]*.*/Version: ${PKG_VER}/" DESCRIPTION
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add DESCRIPTION
+          git commit -m "Bump DESCRIPTION version to ${PKG_VER} [skip ci]"
+          git tag -f -a "$TAG" -m "Automated tag ${TAG} [skip ci]"
+          git push origin "HEAD:${{ github.ref_name }}"
+          git push origin "$TAG" --force
