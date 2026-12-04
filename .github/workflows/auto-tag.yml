@@ -1,0 +1,15 @@
+name: Auto Tag
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: write
+
+jobs:
+  auto-tag:
+    uses: Salus-Discovery/.github/.github/workflows/universal_tag.yml@main
+    with:
+      initial_seed_version: 'v0.1.0'
