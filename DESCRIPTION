@@ -8,7 +8,7 @@ Description: Analytical modeling of the magnetic flux density, field-strength
     (e.g., Cytiva SeraSil-Mag 400 nm beads) in the vicinity of an axially
     magnetized cylindrical permanent magnet (e.g., N52), leveraging cylindrical
     axial symmetry. Includes ggplot2 visualization utilities for pull-direction
-    streamlines and pull-strength iso-contours.
+    streamlines and pull-strength iso-contour lines.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
