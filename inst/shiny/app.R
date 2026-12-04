@@ -192,7 +192,7 @@ ui <- fluidPage(
                 2,
                 numericInput(
                   inputId = "bsa_conc_pct",
-                  label = "Background BSA (% w/v)",
+                  label = "BSA (% w/v)",
                   value = 0,
                   min = 0,
                   max = 10,
@@ -203,7 +203,7 @@ ui <- fluidPage(
                 3,
                 numericInput(
                   inputId = "base_force_pN",
-                  label = "Base Bead Force (pN)",
+                  label = "Bead Force (pN)",
                   value = 0.10,
                   min = 1e-5,
                   max = 1000,
