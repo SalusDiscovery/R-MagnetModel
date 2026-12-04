@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../R-Package-BindableTableInput"
+		},
+		{
+			"path": "../R-Package-BindableWidgets"
+		}
+	],
+	"settings": {}
+}
